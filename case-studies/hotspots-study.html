@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hotspots — Case Study — Kaif Saleem</title>
+<meta name="description" content="Hotspots on Housing.com: a curated layer of nearby areas in the buyer's budget, designed from research showing curated shortlisting beats discovery breadth." />
+<link rel="icon" href="../assets/favicon.png" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#fafaf7; --ink:#141414; --ink-85:rgba(0,0,0,.85); --ink-70:rgba(0,0,0,.7); --ink-55:rgba(0,0,0,.55); --ink-40:rgba(0,0,0,.4);
+  --line:rgba(0,0,0,.12); --brand:#5e23dc;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --col:768px; --gut:20px; --scr:262px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.84px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.col{max-width:calc(var(--col) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.lbl{display:block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55)}
+.cap{font-size:13px;line-height:1.45;color:var(--ink-55);text-align:center;max-width:320px;margin:18px auto 0;padding:0 var(--gut)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:rgba(250,250,247,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.bar.on{border-color:var(--line)}
+.bar .t{font-family:var(--serif);font-size:22px;opacity:0;transform:translateY(4px);transition:.3s}
+.bar.on .t{opacity:1;transform:none}
+.bar .x{width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.06);display:grid;place-items:center;text-decoration:none;font-size:18px;color:var(--ink-70)}
+.bar .x:hover{background:rgba(0,0,0,.1)}
+
+/* header */
+.head{padding:36px 0 64px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.meta span+span::before{content:"·";margin-right:10px;color:var(--ink-40)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,9vw,100px);line-height:.92;letter-spacing:-.02em;margin-bottom:26px}
+.sub{font-size:clamp(19px,2.2vw,24px);line-height:1.45;color:var(--ink-70);max-width:640px}
+
+/* full screens, never cropped */
+.scr{width:var(--scr);flex:none;border:1px solid rgba(0,0,0,.08);background:#fff}
+.scr img{width:100%;height:auto}
+.screens{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,3vw,36px);flex-wrap:wrap;margin:56px auto 0;padding:0 var(--gut);max-width:1200px}
+.screens figure{display:flex;flex-direction:column;align-items:center}
+.screens figcaption{font-size:12px;letter-spacing:.06em;color:var(--ink-55);margin-top:12px;text-align:center}
+.hero-screens{margin-top:0}
+
+.scr.vp{aspect-ratio:360/800;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.scr.vp::-webkit-scrollbar{display:none}
+.vp-hint{font-size:12px;letter-spacing:.06em;color:var(--ink-55);margin-top:12px;text-align:center}
+/* map pair: phone and desktop at the same height, wider than the text column */
+.mapduo{width:min(1040px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%);padding:0;max-width:none;flex-wrap:nowrap;align-items:flex-end;gap:32px}
+.rv.mapduo{transform:translateX(-50%) translateY(18px)}.rv.in.mapduo{transform:translateX(-50%)}
+.mapduo figure:first-child{flex:0 0 20.6%}
+.mapduo figure:last-child{flex:1}
+.mapduo .scr{width:100%}
+.mapduo .brw{width:100%}
+.mapduo .stack img{transition:opacity .22s ease}
+/* crossfading stacks */
+.stack{position:relative}
+.stack img{width:100%;height:auto;transition:opacity .7s}
+.stack img+img{position:absolute;inset:0;height:100%}
+.stack img:not(.on){opacity:0}
+.brw{width:min(420px,calc(100vw - 40px));border:1px solid rgba(0,0,0,.1);background:#fff}
+.brw .b{height:28px;background:#efeee9;display:flex;align-items:center;gap:6px;padding:0 12px}
+.brw .b i{width:9px;height:9px;border-radius:50%;background:#d4d2cb}
+
+/* text blocks */
+.blk{margin-top:104px}
+.blk .lbl{margin-bottom:18px}
+.big{font-size:clamp(22px,2.8vw,32px);line-height:1.42;letter-spacing:-.01em;color:var(--ink-85)}
+.big em{font-family:var(--serif);font-style:italic;font-size:1.1em}
+
+/* impact */
+.impact{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.impact div{border:1px solid var(--line);background:rgba(255,255,255,.5);padding:32px 18px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:190px}
+.impact b{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1}
+.impact span{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55);line-height:1.5}
+
+/* decisions */
+.dd-head{margin-top:120px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.dd{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.dd-row{display:grid;grid-template-columns:44px 300px 1fr;gap:24px;align-items:start}
+.dd-n{font-size:13px;font-weight:500;padding-top:9px;color:var(--ink-70)}
+.dd h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15}
+.dd-row p{color:var(--ink-70);padding-top:6px}
+
+/* explorations fan */
+.xp{list-style:none;display:flex;gap:18px;justify-content:center;align-items:flex-start;margin:56px auto 0;padding:0 var(--gut);max-width:1100px}
+.xp li{flex:0 1 210px;opacity:0;display:flex;flex-direction:column;align-items:center}
+.xp li .scr{width:100%}
+.xp b{display:block;font-size:13px;font-weight:600;margin-top:12px;text-align:center}
+.xp small{display:block;font-size:12px;color:var(--ink-55);line-height:1.4;text-align:center}
+.xp li:nth-child(1){z-index:4}.xp li:nth-child(2){z-index:3}.xp li:nth-child(3){z-index:2}
+.xp.in li{animation:spread 1.1s cubic-bezier(.22,.8,.2,1) both;animation-delay:calc(var(--i)*.06s)}
+@keyframes spread{0%{transform:translateX(calc(var(--o)*228px)) translateY(24px) rotate(calc(var(--o)*-3deg)) scale(.94);opacity:0}25%{opacity:1}35%{transform:translateX(calc(var(--o)*228px)) rotate(calc(var(--o)*-3deg)) scale(.96)}100%{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* faq + cta */
+.faq{margin-top:120px;text-align:center}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 20px;font:inherit;font-size:17px;color:var(--ink-85);cursor:pointer;transition:background .2s,border-color .2s}
+.pill:hover{border-color:rgba(0,0,0,.3)}
+.pill[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans{max-width:620px;margin:22px auto 0;font-size:17px;line-height:1.6;color:var(--ink-70)}
+.ans:empty{display:none}
+.cta{margin-top:96px;text-align:center}
+.cta a.big-l{display:inline-block;margin-top:10px;font-family:var(--serif);font-size:clamp(30px,4vw,44px);text-decoration:none}
+.cta a.big-l:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.pn{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:96px;padding:22px 24px 30px;font-size:14px}
+.pn a{text-decoration:none;color:var(--ink-70)}.pn a:hover{color:var(--ink)}
+.pn a span{font-family:var(--serif);font-size:20px;color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:760px){
+  :root{--scr:min(43vw,220px)}
+  .dd-row{grid-template-columns:32px 1fr}
+  .dd-row p{grid-column:2}
+  .dd h3{font-size:26px}
+  .impact{grid-template-columns:1fr 1fr}
+  .xp{flex-wrap:wrap}.xp li{flex:0 0 calc(50% - 9px)}
+  .xp.in li{animation-name:fade}
+  .hero-screens figure:nth-child(3){display:none}
+  .mapduo{flex-wrap:wrap;justify-content:center}.mapduo figure:first-child{flex:0 0 var(--scr)}.mapduo figure:last-child{flex:0 0 100%}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.xp li{opacity:1}.xp.in li{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar"><span class="t">Hotspots</span><a class="x" href="../index.html#work" aria-label="Close and go back to all work">×</a></div>
+
+<header class="col head">
+  <p class="meta lbl"><span>Research + Product design</span><span>Housing.com</span><span>Shipped</span></p>
+  <h1>Same Budget,<br>More Choices.</h1>
+  <p class="sub">Hotspots turn 100+ listings into a few nearby areas a buyer can actually afford, shown before they type and right after their results.</p>
+</header>
+
+<main>
+<div class="screens hero-screens rv">
+  <figure><div class="scr"><img src="home-buying/hsp/home-hotspots.png?v=1" alt="Housing.com home screen with Hotspots nearby, from the buyer's last search and budget" width="360" height="800"></div><figcaption>Home</figcaption></figure>
+  <figure><div class="scr"><img src="home-buying/hsp/search.jpg?v=1" alt="Search suggestions showing hotspots before the buyer types" width="360" height="800"></div><figcaption>Search</figcaption></figure>
+  <figure><div class="scr"><img src="home-buying/rfe/m-map.jpg?v=1" alt="Map view drawing a hotspot boundary with its card" width="360" height="800"></div><figcaption>Map view</figcaption></figure>
+</div>
+
+<div class="col">
+  <div class="blk rv">
+    <span class="lbl">The problem</span>
+    <p class="big">How might we narrow 100+ listings down to a few options worth considering, <em>the way a broker does</em>, without ignoring what the buyer searched for?</p>
+  </div>
+
+  <div class="blk rv">
+    <span class="lbl">Approach</span>
+    <p class="big">Research with 16 buyers, brokers and developers said curated shortlisting beats discovery breadth, and 68% of 140 surveyed buyers were more flexible on area than on budget. So I curated by area, inside the budget they’d already given us.</p>
+  </div>
+
+  <div class="blk rv">
+    <span class="lbl">The impact</span>
+    <div class="impact">
+      <div><b>+1%</b><span>Leads via hotspots</span></div>
+      <div><b>3 in 10</b><span>Explorers are high-intent</span></div>
+      <div><b>Most</b><span>Of those convert</span></div>
+      <div><b>3</b><span>Platforms shipped</span></div>
+    </div>
+  </div>
+
+  <div class="dd-head rv"><span class="lbl">Design decisions</span></div>
+
+  <article class="dd">
+    <div class="dd-row rv"><span class="dd-n">01</span><h3>Curate before they type</h3><p>A returning buyer has already told us their last search and budget. So hotspots wait on home and in search suggestions, each with its price range and 3-year growth, before a single keyword is typed.</p></div>
+    <div class="screens rv">
+      <figure><div class="scr"><img src="home-buying/rfe/m-home.jpg?v=1" alt="Android home with Hotspots nearby" width="360" height="800" loading="lazy"></div></figure>
+      <figure><div class="scr"><img src="home-buying/rfe/m-search.jpg?v=1" alt="Search suggestions with hotspots" width="360" height="800" loading="lazy"></div></figure>
+    </div>
+    <p class="cap">Hotspots from the last search, on home and in search, before the buyer types</p>
+  </article>
+
+  <article class="dd">
+    <div class="dd-row rv"><span class="dd-n">02</span><h3>Their results come first</h3><p>Showing other areas could look like we didn’t listen. A buyer who searches always sees their own listings first. Hotspots nearby, in the same budget, appear only after them, where the page used to dead-end.</p></div>
+    <div class="screens rv">
+      <figure><div class="scr vp" id="srpVp" tabindex="0" aria-label="Full results page, scrollable"><img src="home-buying/rfe/m-srp.jpg?v=1" alt="Full results page: listings first, then Hotspots nearby" width="360" height="1405" loading="lazy"></div><span class="vp-hint">Scroll ↕</span></figure>
+      <figure><div class="scr"><img src="home-buying/rfe/m-typing.jpg?v=1" alt="Matching hotspots while typing a search" width="360" height="800" loading="lazy"></div></figure>
+    </div>
+    <p class="cap">The full results page, listings first and hotspots after, plus matching hotspots while typing</p>
+  </article>
+
+  <article class="dd">
+    <div class="dd-row rv"><span class="dd-n">03</span><h3>Making an area tangible</h3><p>“New Gurgaon” means little as a name. Map view draws each hotspot’s boundary with its price, and swiping the cards redraws it, on mobile and on desktop.</p></div>
+    <div class="screens mapduo rv">
+      <figure><div class="scr loop" data-sync="map"><div class="stack"><img class="on" src="home-buying/rfe/m-map.jpg?v=1" alt="Mobile map view, hotspot boundary" width="360" height="800" loading="lazy"><img src="home-buying/rfe/m-map2.jpg?v=1" alt="" width="360" height="800" loading="lazy"><img src="home-buying/rfe/m-map3.jpg?v=1" alt="" width="360" height="800" loading="lazy"><img src="home-buying/rfe/m-map4.jpg?v=1" alt="" width="360" height="800" loading="lazy"></div></div></figure>
+      <figure><div class="brw loop" data-sync="map"><div class="b"><i></i><i></i><i></i></div><div class="stack"><img class="on" src="home-buying/rfe/d-map1.jpg?v=1" alt="Desktop map view, hotspot boundary and card" width="1280" height="720" loading="lazy"><img src="home-buying/rfe/d-map2.jpg?v=1" alt="" width="1280" height="720" loading="lazy"><img src="home-buying/rfe/d-map3.jpg?v=1" alt="" width="1280" height="720" loading="lazy"><img src="home-buying/rfe/d-map4.jpg?v=1" alt="" width="1280" height="720" loading="lazy"></div></div></figure>
+    </div>
+    <p class="cap">The boundary follows the active card, on mobile and desktop</p>
+  </article>
+
+  <article class="dd" style="border-bottom:0;padding-bottom:0">
+    <div class="dd-row rv"><span class="dd-n">04</span><h3>Saying the word quietly</h3><p>Marketing was already running a “Hotspots” campaign, so the word carried recall. I explored four louder ways to introduce it on results. Each was too loud for a word buyers didn’t know yet, so none of them shipped.</p></div>
+  </article>
+</div>
+
+<ol class="xp" id="xp">
+  <li style="--i:0;--o:1.5"><div class="scr"><img src="home-buying/scrap/s1.jpg?v=1" alt="Explored: Hotspots in Gurgaon, in brand pink" width="503" height="1809" loading="lazy"></div><b>Hotspots in Gurgaon</b><small>Brand pink, like a launch</small></li>
+  <li style="--i:1;--o:.5"><div class="scr"><img src="home-buying/scrap/s2.jpg?v=1" alt="Explored: Same budget, more choices, with a map preview" width="456" height="1783" loading="lazy"></div><b>Same budget, more choices</b><small>A map preview</small></li>
+  <li style="--i:2;--o:-.5"><div class="scr"><img src="home-buying/scrap/s3.jpg?v=1" alt="Explored: Explore Hotspots illustrated header" width="458" height="1789" loading="lazy"></div><b>Explore Hotspots</b><small>An illustrated header</small></li>
+  <li style="--i:3;--o:-1.5"><div class="scr"><img src="home-buying/scrap/s4.jpg?v=1" alt="Explored: Unsure where to buy?" width="458" height="1789" loading="lazy"></div><b>Unsure where to buy?</b><small>Help for the undecided</small></li>
+</ol>
+<p class="cap">Four explored results pages, none shipped</p>
+
+<div class="col" style="margin-top:72px">
+  <article class="dd" style="border-top:1px solid var(--line)">
+    <div class="dd-row rv"><span class="dd-n">05</span><h3>Copy that grows with familiarity</h3><p>What shipped instead: on day 0 the module introduces the word. After two visits the word is familiar, so it leads with the benefit, “Same budget range, more choices”.</p></div>
+    <div class="screens rv">
+      <figure><div class="scr"><img src="home-buying/scrap/d0.jpg?v=1" alt="Day 0: Introducing Hotspots nearby" width="371" height="978" loading="lazy"></div><figcaption>Day 0</figcaption></figure>
+      <figure><div class="scr"><img src="home-buying/scrap/d2.jpg?v=1" alt="After two visits: Same budget range, more choices" width="371" height="978" loading="lazy"></div><figcaption>After 2 visits</figcaption></figure>
+    </div>
+    <p class="cap">The word does the priming first, then the benefit takes over</p>
+  </article>
+
+  <article class="dd">
+    <div class="dd-row rv"><span class="dd-n">06</span><h3>Killing the comparison</h3><p>The obvious next question was “which hotspot is right for me?” I designed a side-by-side of properties, ₹/sq.ft, YoY growth and search demand. I had to kill it: a fair comparison needed real-time data for each user’s history, and a polished table on thin data would only mislead.</p></div>
+    <div class="screens rv"><figure><div class="scr" style="width:min(460px,calc(100vw - 40px))"><img src="home-buying/scrap/compare.png?v=1" alt="The killed design: side-by-side comparison of three hotspots" width="770" height="654" loading="lazy"></div></figure></div>
+    <p class="cap">The comparison we killed, because the data couldn’t back it</p>
+  </article>
+
+  <section class="faq rv">
+    <p class="lbl">You’re probably wondering</p>
+    <div class="pills">
+      <button class="pill" type="button" aria-expanded="false" data-a="More listings was the problem. Buyers in the study explored ~100 properties and still didn’t know what they wanted. Brokers win by narrowing to 4–5. Hotspots narrow by area, inside the budget the buyer already gave us.">Why not just show more listings?</button>
+      <button class="pill" type="button" aria-expanded="false" data-a="Then they get it. Their own results always come first; hotspots only appear after them. Nothing about the search is overridden.">What if they want that exact locality?</button>
+      <button class="pill" type="button" aria-expanded="false" data-a="Not as a promise. Growth is shown as what happened over the last 3 years, next to the price, not as a prediction.">Isn’t showing growth risky?</button>
+      <button class="pill" type="button" aria-expanded="false" data-a="Leads are a proxy. The research problem was deciding, so next I’d track site visits, repeat contacts and time-to-decision, and score data feasibility before effort, which is what sank the comparison.">What would you do differently?</button>
+    </div>
+    <p class="ans" id="ans" aria-live="polite"></p>
+  </section>
+
+  <div class="cta rv">
+    <p class="lbl">Want the full walkthrough?</p>
+    <a class="big-l" href="../index.html#contact">Get in touch →</a>
+  </div>
+</div>
+</main>
+
+<nav class="pn" aria-label="More case studies">
+  <a href="home-buying.html">← <span>Home buying research</span></a>
+  <a href="houzy-story.html"><span>Houzy</span> →</a>
+</nav>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bar = document.getElementById('bar');
+addEventListener('scroll', () => bar.classList.toggle('on', scrollY > 260), { passive: true });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv, #xp').forEach(el => io.observe(el));
+
+// synced crossfade loops (map boundaries, mobile + desktop)
+(() => { const groups = {}; document.querySelectorAll('.loop').forEach(el => { const k = el.dataset.sync || Math.random(); (groups[k] = groups[k] || []).push(el); });
+  Object.values(groups).forEach(g => { let k = 0, t = 0;
+    const tick = () => { k++; g.forEach(el => { const im = el.querySelectorAll('.stack img'); im.forEach((x, j) => x.classList.toggle('on', j === k % im.length)); }); };
+    const vo = new IntersectionObserver(es => { clearInterval(t); if (es.some(e => e.isIntersecting) && !RM) t = setInterval(tick, 1800); });
+    g.forEach(el => vo.observe(el)); });
+})();
+
+// decision 02: the full results page scrolls up inside a screen-height viewport when it comes into view
+(() => { const vp = document.getElementById('srpVp'); if (!vp) return; let done = false, stop = false;
+  ['wheel','touchstart','pointerdown','keydown'].forEach(ev => vp.addEventListener(ev, () => stop = true, { passive: true }));
+  const run = () => { const max = vp.scrollHeight - vp.clientHeight; if (max <= 0) return; if (RM) { vp.scrollTop = max; return; }
+    const t0 = performance.now(), dur = 3200;
+    const f = t => { if (stop) return; const p = Math.min(1, (t - t0) / dur), e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2; vp.scrollTop = max * e; if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f); };
+  new IntersectionObserver((es, o) => { if (!done && es[0].isIntersecting) { done = true; o.disconnect(); const go = () => setTimeout(run, 700); const im = vp.querySelector('img'); im.complete ? go() : im.addEventListener('load', go, { once: true }); } }, { threshold: .6 }).observe(vp);
+})();
+
+// FAQ pills
+(() => { const ans = document.getElementById('ans'), pills = [...document.querySelectorAll('.pill')];
+  pills.forEach(p => p.addEventListener('click', () => { const open = p.getAttribute('aria-expanded') === 'true';
+    pills.forEach(x => x.setAttribute('aria-expanded', 'false')); if (!open) { p.setAttribute('aria-expanded', 'true'); ans.textContent = p.dataset.a; } else ans.textContent = ''; })); })();
+</script>
+<script src="../assets/analytics.js"></script>
+</body>
+</html>
