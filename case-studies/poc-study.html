@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pay on Credit — Case Study — Kaif Saleem</title>
+<meta name="description" content="Pay on Credit by Housing.com: redesigning a credit card bill-payment flow that lost 97 of every 100 users, cutting drop-offs at the key step by 29%." />
+<link rel="icon" href="../assets/favicon.png" />
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#ffffff; --ink:#171313; --ink-85:rgba(23,19,19,.85); --ink-70:rgba(23,19,19,.7); --ink-55:rgba(23,19,19,.58); --ink-40:rgba(23,19,19,.4);
+  --line:#e7e7e7; --brand:#6a2bd9;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Figtree',system-ui,sans-serif; --italic:'Playfair Display','Instrument Serif',serif;
+  --col:768px; --gut:20px; --scr:262px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:28px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.col{max-width:calc(var(--col) + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.lbl{display:block;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-55)}
+.cap{font-size:15px;line-height:22px;letter-spacing:-.01em;color:var(--ink-55);text-align:center;max-width:420px;margin:18px auto 0;padding:0 var(--gut)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.bar.on{border-color:var(--line)}
+.bar .t{font-family:var(--sans);font-weight:700;font-size:18px;letter-spacing:-.03em;opacity:0;transform:translateY(4px);transition:.3s}
+.bar.on .t{opacity:1;transform:none}
+.bar .x{width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.06);display:grid;place-items:center;text-decoration:none;font-size:18px;color:var(--ink-70)}
+.bar .x:hover{background:rgba(0,0,0,.1)}
+
+/* header */
+.head{padding:36px 0 56px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.meta span+span::before{content:"·";margin-right:10px;color:var(--ink-40)}
+h1{font-family:var(--sans);font-weight:800;font-size:clamp(48px,7vw,84px);line-height:1;letter-spacing:-.045em;margin-bottom:26px}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.sub{font-size:clamp(20px,2.2vw,24px);line-height:1.45;letter-spacing:-.03em;color:var(--ink-70);max-width:660px}
+
+/* before / after slider */
+.ba-wrap{display:flex;flex-direction:column;align-items:center;margin:56px auto 0}
+.ba-lbls{width:var(--baw);display:flex;justify-content:space-between;font-size:14px;color:var(--ink-55);margin-bottom:10px}
+.ba{--x:50%;position:relative;width:var(--baw);aspect-ratio:700/1500;overflow:hidden;background:#1d1b22;border:1px solid rgba(0,0,0,.08);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba-wrap{--baw:320px}
+.ba img{position:absolute;top:0;height:100%;width:100%;pointer-events:none}
+.ba .b-img{left:0}
+.ba .a{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.ba .a img{left:0}
+.ba .a img.r{width:208%;max-width:none;left:auto;right:0}
+.ba .h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.ba .h::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.ba:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.hero-ba{--baw:380px;margin-top:8px}
+.ba-pair{display:flex;justify-content:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap;align-items:flex-start}
+
+/* full screens and strips */
+.scr{border:1px solid rgba(0,0,0,.08);background:#fff}
+.scr img{width:100%;height:auto}
+.wide{width:min(1040px,calc(100vw - 40px));position:relative;left:50%;transform:translateX(-50%);margin-top:48px}
+.rv.wide{transform:translateX(-50%) translateY(18px)}.rv.in.wide{transform:translateX(-50%)}
+.strip{overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.2) transparent;padding-bottom:10px;cursor:grab}
+.strip.drag{cursor:grabbing}
+.strip img{height:520px;width:auto;max-width:none}
+.strip .row{display:flex;gap:14px;width:max-content}
+.strip .row img{height:440px;border:1px solid rgba(0,0,0,.08)}
+.strip-k{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-55);margin-bottom:12px}
+.funnel{margin-top:0}
+.funnel .bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:180px;margin-top:22px}
+.funnel .bars i{display:block;background:#ebe7f7;position:relative}
+.funnel .bars i.hot{background:var(--brand)}
+.funnel .bars i b{position:absolute;top:-24px;left:0;right:0;text-align:center;font-style:normal;font-size:14px;font-weight:700;color:var(--ink)}
+.funnel .names{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px;font-size:13px;line-height:17px;color:var(--ink-55);text-align:center}
+
+/* text blocks */
+.blk{margin-top:104px}
+.blk .lbl{margin-bottom:18px}
+.big{font-size:clamp(22px,2.6vw,30px);line-height:1.4;letter-spacing:-.03em;font-weight:500;color:var(--ink-85)}
+.big em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.1em}
+
+/* impact */
+.impact{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.impact div{border:1px solid var(--line);padding:32px 16px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:190px}
+.impact b{font-family:var(--sans);font-weight:800;font-size:46px;line-height:1;letter-spacing:-.045em}
+.impact span{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-55);line-height:1.5}
+.note{margin-top:16px;font-size:15px;line-height:22px;color:var(--ink-55)}
+
+/* decisions */
+.dd-head{margin-top:120px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.dd{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.dd-row{display:grid;grid-template-columns:44px 300px 1fr;gap:24px;align-items:start}
+.dd-n{font-size:15px;font-weight:500;padding-top:6px;color:var(--ink-70)}
+.dd h3{font-family:var(--sans);font-weight:700;font-size:28px;line-height:34px;letter-spacing:-.03em;text-wrap:balance}
+.dd-row p{color:var(--ink-70);font-size:18px;line-height:28px;padding-top:2px}
+.dd-row p b{color:var(--ink);font-weight:700}
+.chip{display:inline-block;margin-top:14px;font-family:var(--italic);font-style:italic;font-weight:600;font-size:17px;letter-spacing:-.02em;color:#fff;background:var(--brand);border-radius:99px;padding:4px 14px}
+
+/* faq + cta */
+.faq{margin-top:120px;text-align:center}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:10px 20px;font:inherit;font-size:18px;letter-spacing:-.02em;color:var(--ink-85);cursor:pointer;transition:background .2s,border-color .2s}
+.pill:hover{border-color:rgba(0,0,0,.3)}
+.pill[aria-expanded="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans{max-width:620px;margin:22px auto 0;font-size:19px;line-height:1.6;color:var(--ink-70)}
+.ans:empty{display:none}
+.cta{margin-top:96px;text-align:center}
+.cta a.big-l{display:inline-block;margin-top:10px;font-family:var(--italic);font-style:italic;font-weight:600;letter-spacing:-.03em;font-size:clamp(30px,4vw,44px);text-decoration:none}
+.cta a.big-l:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.pn{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:96px;padding:22px 24px 30px;font-size:16px}
+.pn a{text-decoration:none;color:var(--ink-70)}.pn a:hover{color:var(--ink)}
+.pn a span{font-family:var(--sans);font-weight:700;letter-spacing:-.03em;font-size:18px;color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:760px){
+  .ba-wrap,.hero-ba{--baw:min(78vw,300px)}
+  .dd-row{grid-template-columns:32px 1fr}
+  .dd-row p{grid-column:2}
+  .dd h3{font-size:24px;line-height:30px}
+  .impact{grid-template-columns:1fr 1fr}
+  .strip img{height:400px}.strip .row img{height:360px}
+  .funnel .names{font-size:11px;line-height:14px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+  .mode { position: fixed; left: 22px; top: auto; bottom: 18px; z-index: 46; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px #e3e3e3, 0 6px 18px rgba(0,0,0,.05); font-size: 13px; font-weight: 500; line-height: 1; }
+  .mode a { padding: 8px 13px; border-radius: 999px; color: #1d1d1f; text-decoration: none; transition: background .2s, color .2s; }
+  .mode a:hover { background: rgba(0,0,0,.05); }
+  .mode a[aria-current] { background: #1d1d1f; color: #fff; }
+</style>
+</head>
+<body>
+<nav class="mode" aria-label="View"><a href="poc-study.html" aria-current="page">Quick read</a><a href="poc.html">Full story</a></nav>
+
+<div class="bar" id="bar"><span class="t">Pay on Credit</span><a class="x" href="../index.html#work" aria-label="Close and go back to all work">×</a></div>
+
+<header class="col head">
+  <p class="meta lbl"><span>Principal product designer</span><span>Housing.com</span><span>Shipped</span></p>
+  <h1>Pay on <em>Credit.</em></h1>
+  <p class="sub">Turning a bill-payment flow that lost 97 of every 100 users into one people finish: rent, tuition and fees paid by credit card, with cashback, for 20,000+ people a day.</p>
+</header>
+
+<main>
+<div class="ba-wrap hero-ba rv">
+  <div class="ba-lbls"><span>Before</span><span>After</span></div>
+  <div class="ba" tabindex="0" role="slider" aria-label="Amount screen, before and after. Use arrow keys to compare." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <img class="b-img" src="poc/amount-before.jpg?v=4" alt="Before: the amount screen, with offers, consent text and a buried category switch around a small input" width="700" height="1500">
+    <div class="a"><img class="r" src="poc/amount-after.png?v=4" alt="After: the amount is the hero of the screen, with the cashback offer above it" width="1456" height="1500"></div>
+    <span class="h" aria-hidden="true"></span>
+  </div>
+</div>
+
+<div class="col">
+  <div class="blk rv">
+    <span class="lbl">The problem</span>
+    <p class="big">How might we fix a payment flow that <em>97 of every 100</em> people abandoned, where a confusing start, a long form and a forgettable payoff each leaked users before they paid?</p>
+  </div>
+
+  <div class="blk rv">
+    <span class="lbl">Approach</span>
+    <p class="big">Funnel data showed where people left; a heuristic audit showed why. With limited bandwidth, I went Form-First: rebuilt the payment steps, kept the landing changes light, and made the savings visible all the way through.</p>
+  </div>
+
+  <div class="blk rv">
+    <span class="lbl">The impact</span>
+    <div class="impact">
+      <div><b>−29%</b><span>Drop-offs at the key step</span></div>
+      <div><b>+8%</b><span>Flow completion</span></div>
+      <div><b>−17%</b><span>Form drop-off</span></div>
+      <div><b>−11%</b><span>Landing drop-off</span></div>
+    </div>
+    <p class="note">Before/after comparison of production funnels, not a controlled A/B test, so read it as strong directional evidence.</p>
+  </div>
+
+  <div class="dd-head rv"><span class="lbl">Design decisions</span></div>
+
+  <article class="dd">
+    <div class="dd-row rv"><span class="dd-n">01</span><h3>Pairing “where” with “why”</h3><p>20,241 people a day started the flow and 3% finished. I mapped drop-off at every step, then audited each screen against usability heuristics. The losses clustered around <b>three moments</b>: the start, the middle of the form, and the payoff.</p></div>
+    <div class="funnel rv" role="img" aria-label="Funnel: 100% enter, 48% lost at landing, 18%, 9% and 8% lost across the form, 14% lost at card details, 3% complete">
+      <div class="bars">
+        <i style="height:100%"><b>100%</b></i><i class="hot" style="height:52%"><b>−48%</b></i><i style="height:34%"><b>−18%</b></i><i style="height:25%"><b>−9%</b></i><i style="height:17%"><b>−8%</b></i><i class="hot" style="height:9%"><b>−14%</b></i><i style="height:3%"><b>3%</b></i>
+      </div>
+      <div class="names"><span>Entry</span><span>Landing</span><span>Amount</span><span>Beneficiary &amp; name</span><span>PAN</span><span>Card &amp; pay</span><span>Paid</span></div>
+    </div>
+    <p class="cap">48% left before starting, 35% bled out across the form, and 14% dropped right before paying</p>
+  </article>
+
+  <article class="dd">
+    <div class="dd-row rv"><span class="dd-n">02</span><h3>Reward before the task</h3><p>Nearly half bounced on the landing page, many unsure what the product was worth. A full revamp could wait, so the fixes were surgical: the <b>100% cashback offer moved to the top</b>, a generic header became conversational copy, and fewer offers cut the noise.</p></div>
+    <div class="ba-wrap rv">
+      <div class="ba-lbls"><span>Before</span><span>After</span></div>
+      <div class="ba" tabindex="0" role="slider" aria-label="Landing page, before and after. Use arrow keys to compare." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img class="b-img" src="poc/landing-before.png?v=4" alt="Before: Pay via Credit Card landing with categories first and the cashback offer low on the page" width="700" height="1500" loading="lazy">
+        <div class="a"><img src="poc/landing-after.png?v=4" alt="After: conversational header and the 100% cashback offer at the top" width="700" height="1500" loading="lazy"></div>
+        <span class="h" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="cap">The reward lands before the task starts <span class="chip">−11% landing drop-off</span></p>
+  </article>
+
+  <article class="dd">
+    <div class="dd-row rv"><span class="dd-n">03</span><h3>Nine screens became one</h3><p>Asking for amount, recipient, login, sender, PAN and card in sequence was exhausting. I collapsed five steps into <b>one screen that unfolds as you go</b>, with progressive disclosure, so the form feels as short as it really is.</p></div>
+  </article>
+</div>
+
+<div class="wide rv">
+  <div class="strip-k"><span>Before · nine screens to pay one bill</span><span>Drag →</span></div>
+  <div class="strip"><div class="row">
+    <img src="poc/flow-1.jpg?v=4" alt="Step 1: amount" width="600" height="1286" loading="lazy"><img src="poc/flow-2.jpg?v=4" alt="Step 2: bank details by default" width="600" height="1286" loading="lazy"><img src="poc/flow-3.jpg?v=4" alt="Login" width="600" height="1286" loading="lazy"><img src="poc/flow-4.jpg?v=4" alt="OTP" width="600" height="1286" loading="lazy"><img src="poc/flow-5.jpg?v=4" alt="Step 3: sender name, invite code and add-ons" width="600" height="1286" loading="lazy"><img src="poc/flow-6.jpg?v=4" alt="Recipient PAN" width="600" height="1286" loading="lazy"><img src="poc/flow-7.jpg?v=4" alt="Verifying PAN" width="600" height="1286" loading="lazy"><img src="poc/flow-8.jpg?v=4" alt="PAN verified, discount unlocked" width="600" height="1286" loading="lazy"><img src="poc/flow-9.jpg?v=4" alt="Select card and enter CVV" width="600" height="1286" loading="lazy">
+  </div></div>
+  <div class="strip-k" style="margin-top:40px"><span>After · one screen, unfolding step by step</span><span>Drag →</span></div>
+  <div class="strip"><img src="poc/form-sequence.png?v=4" alt="The redesigned form: amount, beneficiary, other details and PAN unfolding on one screen" width="3724" height="1500" loading="lazy"></div>
+  <p class="cap">One guided screen in place of five steps <span class="chip">−17% form drop-off</span></p>
+</div>
+
+<div class="col">
+  <article class="dd" style="border-top:1px solid var(--line);margin-top:72px">
+    <div class="dd-row rv"><span class="dd-n">04</span><h3>Default to what most people use</h3><p><b>51% preferred UPI</b>, yet the flow defaulted to bank details and four manual fields. UPI is now pre-selected: one field, with the beneficiary’s name verified inline, and the amount and charges visible up front.</p></div>
+    <div class="ba-wrap rv">
+      <div class="ba-lbls"><span>Before</span><span>After</span></div>
+      <div class="ba" tabindex="0" role="slider" aria-label="Recipient details, before and after. Use arrow keys to compare." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img class="b-img" src="poc/recipient-before.jpg?v=4" alt="Before: bank account, re-entered account, IFSC and name fields by default" width="700" height="1500" loading="lazy">
+        <div class="a"><img class="r" src="poc/recipient-after.png?v=4" alt="After: UPI pre-selected with the beneficiary verified inline" width="1456" height="1500" loading="lazy"></div>
+        <span class="h" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="cap">Four manual fields became one, verified as you type</p>
+  </article>
+
+  <article class="dd">
+    <div class="dd-row rv"><span class="dd-n">05</span><h3>No screen for a single field</h3><p>A whole step existed for the sender’s name, along with add-ons that drew a <b>0.2% CTR</b>. The name moved into an optional “Other details” section, and the add-ons came off the critical path.</p></div>
+    <div class="ba-wrap rv">
+      <div class="ba-lbls"><span>Before</span><span>After</span></div>
+      <div class="ba" tabindex="0" role="slider" aria-label="Sender details, before and after. Use arrow keys to compare." aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img class="b-img" src="poc/sender-before.jpg?v=4" alt="Before: a separate step for the sender's name, invite code and add-ons" width="700" height="1500" loading="lazy">
+        <div class="a"><img class="r" src="poc/sender-after.png?v=4" alt="After: name inside an optional Other details section, straight on to payment" width="1456" height="1500" loading="lazy"></div>
+        <span class="h" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="cap">One less step, and nothing irrelevant in the way</p>
+  </article>
+
+  <article class="dd" style="border-bottom:0;padding-bottom:0">
+    <div class="dd-row rv"><span class="dd-n">06</span><h3>Savings that feel like a win</h3><p>14% dropped at the finish line because savings showed up too late and too quietly. Static feedback became <b>real-time, celebratory savings</b>: an instant cashback callout on PAN verification, a running total on the card screen, and a visible coupon confirmation.</p></div>
+  </article>
+</div>
+
+<div class="wide rv">
+  <div class="strip-k"><span>Before · savings buried in the details</span></div>
+  <div class="strip" style="cursor:auto"><img src="poc/savings-before.png?v=4" alt="Before: savings shown above the pay button and inside coupons" width="1456" height="1500" loading="lazy"></div>
+  <div class="strip-k" style="margin-top:40px"><span>After · surfaced early and often</span><span>Drag →</span></div>
+  <div class="strip"><img src="poc/savings-after.png?v=4" alt="After: cashback callout on PAN verification, running total on the card screen, coupon confirmation" width="2968" height="1500" loading="lazy"></div>
+  <p class="cap">Positive reinforcement through to the last tap <span class="chip">+8% completion</span></p>
+</div>
+
+<div class="wide rv" style="margin-top:96px">
+  <div class="strip-k"><span>The redesigned journey, end to end</span><span>Drag →</span></div>
+  <div class="strip"><img src="poc/journey.png?v=4" alt="Landing, amount, beneficiary, other details, PAN verified and pay, with savings visible throughout" width="4480" height="1500" loading="lazy"></div>
+</div>
+
+<div class="col">
+  <section class="faq rv">
+    <p class="lbl">You’re probably wondering</p>
+    <div class="pills">
+      <button class="pill" type="button" aria-expanded="false" data-a="No. It’s a before/after comparison of production funnel metrics. Seasonality and concurrent changes could have contributed, so I treat it as strong directional evidence rather than causal proof.">Was this an A/B test?</button>
+      <button class="pill" type="button" aria-expanded="false" data-a="Bandwidth, and the nature of the bounce. Much of the 48% is low-intent traffic arriving from Housing.com just exploring the feature. That needs a different answer than a better form, so the landing got light tweaks and the form got the rebuild.">Why not redesign the landing page?</button>
+      <button class="pill" type="button" aria-expanded="false" data-a="51% of users preferred UPI. Making the majority’s choice the default removed three manual fields for most people at once, and inline verification removed the doubt.">Why default to UPI?</button>
+      <button class="pill" type="button" aria-expanded="false" data-a="It competes head-on with CRED and CreQ, so trust and speed aren’t optional. Every screen had to feel as quick and safe as the apps people already use.">Who is it up against?</button>
+      <button class="pill" type="button" aria-expanded="false" data-a="The landing page still deserves a full revamp, built for the low-intent traffic that bounces there, not for people who already want to pay.">What’s next?</button>
+    </div>
+    <p class="ans" id="ans" aria-live="polite"></p>
+  </section>
+
+  <div class="cta rv">
+    <p class="lbl">Want the full walkthrough?</p>
+    <a class="big-l" href="../index.html#contact">Get in touch →</a>
+  </div>
+</div>
+</main>
+
+<nav class="pn" aria-label="More case studies">
+  <a href="hotspots-study.html">← <span>Introducing Hotspots</span></a>
+  <a href="super-app.html"><span>Super App</span> →</a>
+</nav>
+
+<script>
+const bar = document.getElementById('bar');
+addEventListener('scroll', () => bar.classList.toggle('on', scrollY > 260), { passive: true });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// before / after sliders: drag, click, or arrow keys
+document.querySelectorAll('.ba').forEach(ba => {
+  let on = false;
+  const set = p => { p = Math.max(0, Math.min(100, p)); ba.style.setProperty('--x', p + '%'); ba.setAttribute('aria-valuenow', Math.round(p)); };
+  const at = e => { const r = ba.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  ba.addEventListener('pointerdown', e => { on = true; ba.setPointerCapture(e.pointerId); at(e); });
+  ba.addEventListener('pointermove', e => { if (on) at(e); });
+  ba.addEventListener('pointerup', () => on = false);
+  ba.addEventListener('pointercancel', () => on = false);
+  ba.addEventListener('keydown', e => { const v = +ba.getAttribute('aria-valuenow'); if (e.key === 'ArrowLeft') { set(v - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { set(v + 5); e.preventDefault(); } });
+});
+
+// horizontal strips: drag to scroll with a mouse
+document.querySelectorAll('.strip').forEach(s => { if (s.scrollWidth <= s.clientWidth + 2) return;
+  let down = false, x0 = 0, l0 = 0;
+  s.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; l0 = s.scrollLeft; s.classList.add('drag'); e.preventDefault(); });
+  addEventListener('pointermove', e => { if (down) s.scrollLeft = l0 - (e.clientX - x0); });
+  addEventListener('pointerup', () => { down = false; s.classList.remove('drag'); });
+});
+
+// FAQ pills
+(() => { const ans = document.getElementById('ans'), pills = [...document.querySelectorAll('.pill')];
+  pills.forEach(p => p.addEventListener('click', () => { const open = p.getAttribute('aria-expanded') === 'true';
+    pills.forEach(x => x.setAttribute('aria-expanded', 'false')); if (!open) { p.setAttribute('aria-expanded', 'true'); ans.textContent = p.dataset.a; } else ans.textContent = ''; })); })();
+</script>
+<script src="../assets/analytics.js"></script>
+</body>
+</html>
